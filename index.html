@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f6">
+  <title>Calculateur de frais de notaire 2026 – gratuit</title>
+  <meta name="description" content="Calculez vos frais de notaire 2026 pour un achat dans l’ancien ou le neuf, avec le taux de votre département. Résultat détaillé et immédiat.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f2f5f6;
+      --ink: #14232b;
+      --mute: #52636c;
+      --card: #fff;
+      --line: #d6dfe3;
+      --state: #0f5c73;
+      --notary: #d9a021;
+      --other: #84919a;
+      --soft: #e8f0f2;
+      --shadow: 0 16px 40px rgb(20 35 43 / 8%);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1a20;
+        --ink: #e8eef1;
+        --mute: #a7b7bf;
+        --card: #16252d;
+        --line: #30444d;
+        --state: #55b4ce;
+        --notary: #e6b447;
+        --other: #91a1a9;
+        --soft: #20343d;
+        --shadow: 0 16px 40px rgb(0 0 0 / 18%);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% 0, var(--soft), transparent 38rem),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100% - 32px, 720px);
+      margin: 0 auto;
+      padding: clamp(32px, 7vw, 64px) 0 56px;
+    }
+
+    .intro {
+      margin: 0 auto 28px;
+      max-width: 640px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--state);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    .total {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+
+    .lead {
+      max-width: 520px;
+      margin: 14px auto 0;
+      color: var(--mute);
+      font-size: 1.05rem;
+    }
+
+    .panel {
+      padding: clamp(20px, 5vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label,
+    .field-label {
+      display: block;
+      margin: 0 0 7px;
+      font-weight: 650;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input {
+      font-size: 1.15rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--state);
+      outline-offset: 2px;
+    }
+
+    .seg {
+      display: flex;
+      gap: 8px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--bg);
+    }
+
+    .seg button {
+      flex: 1;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-weight: 650;
+    }
+
+    .seg button[aria-pressed="true"] {
+      background: var(--state);
+      color: #fff;
+    }
+
+    #res {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-label {
+      margin: 0 0 4px;
+      color: var(--mute);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .total {
+      margin: 0;
+      font-size: clamp(2.2rem, 9vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pct {
+      margin: 7px 0 20px;
+      color: var(--mute);
+    }
+
+    .bar {
+      display: flex;
+      height: 12px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--line);
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      min-width: 0;
+    }
+
+    dl {
+      margin: 16px 0 0;
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .row dt {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .row dd {
+      margin: 0;
+      font-weight: 650;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 6px;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .note {
+      margin: 20px 4px 0;
+      color: var(--mute);
+      font-size: .88rem;
+    }
+
+    .explanation {
+      max-width: 640px;
+      margin: 42px auto 0;
+    }
+
+    h2 {
+      margin: 30px 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+
+    .explanation p {
+      margin: 0 0 12px;
+    }
+
+    @media (max-width: 420px) {
+      main {
+        width: min(100% - 24px, 720px);
+        padding-top: 28px;
+      }
+
+      .row {
+        gap: 10px;
+      }
+
+      .row dt {
+        max-width: 68%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="eyebrow">Votre projet immobilier</p>
+      <h1>Calculateur de frais de notaire 2026</h1>
+      <p class="lead">Estimez en quelques secondes ce que vous paierez en plus du prix du bien.</p>
+    </header>
+
+    <section class="panel" aria-label="Calculateur de frais de notaire">
+      <div class="field">
+        <label for="prix">Prix d’achat (€)</label>
+        <input id="prix" type="text" inputmode="numeric" autocomplete="off" value="250 000" aria-describedby="prix-aide">
+        <span id="prix-aide" hidden>Montant en euros, chiffres uniquement.</span>
+      </div>
+      <div class="field">
+        <span class="field-label" id="lt">Type de bien</span>
+        <div class="seg" role="group" aria-labelledby="lt">
+          <button type="button" id="b-ancien" aria-pressed="true">Ancien</button>
+          <button type="button" id="b-neuf" aria-pressed="false">Neuf</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 0">
+        <label for="dep">Département du bien</label>
+        <select id="dep"></select>
+      </div>
+
+      <div id="res" aria-live="polite" aria-atomic="true">
+        <p class="result-label">Estimation totale</p>
+        <p class="total" id="total"></p>
+        <p class="pct" id="pct"></p>
+        <div class="bar" id="bar" role="img"></div>
+        <dl id="list"></dl>
+      </div>
+    </section>
+
+    <p class="note">Estimation indicative. Taux départementaux en vigueur au 1er avril 2026 (source : impots.gouv.fr), barème des émoluments applicable depuis le 1er janvier 2026. Métropole hors Corse. Les débours et formalités sont estimés à 1 400 € et varient selon le dossier : demandez le détail à votre notaire.</p>
+
+    <section class="explanation" aria-label="Comprendre les frais de notaire">
+      <h2>Comment sont calculés les frais de notaire ?</h2>
+      <p>Les « frais de notaire » regroupent surtout des taxes reversées à l’État et aux collectivités : les droits de mutation représentent l’essentiel de la facture. Le notaire ne garde que ses émoluments, dont le barème est fixé par l’État et identique partout en France.</p>
+      <p>Dans l’ancien, comptez environ 7 à 8 % du prix. Dans le neuf, les droits sont réduits : on se situe plutôt autour de 2 à 3 %.</p>
+
+      <h2>Pourquoi le taux dépend-il du département ?</h2>
+      <p>Depuis avril 2025, les départements peuvent porter leur part des droits de mutation de 4,5 % à 5 %. La grande majorité l’a fait, mais quelques-uns ont gardé le taux plus bas : c’est pourquoi le même prix d’achat ne donne pas le même résultat partout.</p>
+    </section>
+
+    <!-- Emplacement affiliation : ajouter ici un lien de simulation de prêt ou de courtage -->
+  </main>
+  <script>
+    (function () {
+      var DEP = "01 Ain,02 Aisne,03 Allier,04 Alpes-de-Haute-Provence,05 Hautes-Alpes,06 Alpes-Maritimes,07 Ardèche,08 Ardennes,09 Ariège,10 Aube,11 Aude,12 Aveyron,13 Bouches-du-Rhône,14 Calvados,15 Cantal,16 Charente,17 Charente-Maritime,18 Cher,19 Corrèze,21 Côte-d’Or,22 Côtes-d’Armor,23 Creuse,24 Dordogne,25 Doubs,26 Drôme,27 Eure,28 Eure-et-Loir,29 Finistère,30 Gard,31 Haute-Garonne,32 Gers,33 Gironde,34 Hérault,35 Ille-et-Vilaine,36 Indre,37 Indre-et-Loire,38 Isère,39 Jura,40 Landes,41 Loir-et-Cher,42 Loire,43 Haute-Loire,44 Loire-Atlantique,45 Loiret,46 Lot,47 Lot-et-Garonne,48 Lozère,49 Maine-et-Loire,50 Manche,51 Marne,52 Haute-Marne,53 Mayenne,54 Meurthe-et-Moselle,55 Meuse,56 Morbihan,57 Moselle,58 Nièvre,59 Nord,60 Oise,61 Orne,62 Pas-de-Calais,63 Puy-de-Dôme,64 Pyrénées-Atlantiques,65 Hautes-Pyrénées,66 Pyrénées-Orientales,67 Bas-Rhin,68 Haut-Rhin,69 Rhône,70 Haute-Saône,71 Saône-et-Loire,72 Sarthe,73 Savoie,74 Haute-Savoie,75 Paris,76 Seine-Maritime,77 Seine-et-Marne,78 Yvelines,79 Deux-Sèvres,80 Somme,81 Tarn,82 Tarn-et-Garonne,83 Var,84 Vaucluse,85 Vendée,86 Vienne,87 Haute-Vienne,88 Vosges,89 Yonne,90 Territoire de Belfort,91 Essonne,92 Hauts-de-Seine,93 Seine-Saint-Denis,94 Val-de-Marne,95 Val-d’Oise".split(",");
+      var T45 = ["05", "06", "07", "16", "26", "48", "60", "65", "71"];
+      var T38 = ["36"];
+      var BAREME = [[6500, 0.0387], [17000, 0.01596], [60000, 0.01064], [Infinity, 0.00799]];
+      var DEBOURS = 1400;
+      var FRAIS_ASSIETTE = 0.0237;
+      var TAXE_COMMUNALE = 0.012;
+      var TAUX_NEUF = 0.00715;
+      var neuf = false;
+      var $ = function (id) { return document.getElementById(id); };
+      var eur = function (n) { return Math.round(n).toLocaleString("fr-FR") + " €"; };
+      var sel = $("dep");
+
+      DEP.forEach(function (department) {
+        var code = department.slice(0, 2);
+        var option = document.createElement("option");
+        option.value = code;
+        option.textContent = code + " – " + department.slice(3);
+        option.selected = code === "75";
+        sel.appendChild(option);
+      });
+
+      function emoluments(price) {
+        var amount = 0;
+        var previousCap = 0;
+        for (var i = 0; i < BAREME.length; i++) {
+          var cap = BAREME[i][0];
+          if (price > previousCap) {
+            amount += (Math.min(price, cap) - previousCap) * BAREME[i][1];
+          }
+          previousCap = cap;
+        }
+        return amount * 1.2;
+      }
+
+      function clearBreakdown() {
+        $("bar").removeAttribute("aria-label");
+        $("bar").replaceChildren();
+        $("list").replaceChildren();
+      }
+
+      function calc() {
+        var rawPrice = $("prix").value.replace(/\D/g, "");
+        var price = Number(rawPrice);
+        if (!Number.isSafeInteger(price) || price <= 0) {
+          $("total").textContent = "—";
+          $("pct").textContent = "Saisissez un prix d’achat.";
+          clearBreakdown();
+          return;
+        }
+
+        var code = sel.value;
+        var departmentRate = T38.indexOf(code) > -1 ? 0.038 : (T45.indexOf(code) > -1 ? 0.045 : 0.05);
+        var droits = neuf ? price * TAUX_NEUF : price * (departmentRate * (1 + FRAIS_ASSIETTE) + TAXE_COMMUNALE);
+        var emo = emoluments(price);
+        var csi = Math.max(15, price * 0.001);
+        var total = droits + emo + csi + DEBOURS;
+        var parts = [
+          ["Droits de mutation (impôts)", droits, "var(--state)"],
+          ["Rémunération du notaire (TTC)", emo, "var(--notary)"],
+          ["Contribution de sécurité immobilière", csi, "var(--other)"],
+          ["Débours et formalités (estimation)", DEBOURS, "var(--other)"]
+        ];
+
+        $("total").textContent = eur(total);
+        $("pct").textContent = (total / price * 100).toFixed(1).replace(".", ",") + " % du prix d’achat";
+        $("bar").setAttribute("aria-label", "Répartition des frais estimés");
+        $("bar").replaceChildren();
+
+        parts.slice(0, 3).forEach(function (part, index) {
+          var segment = document.createElement("i");
+          var amount = index === 2 ? csi + DEBOURS : part[1];
+          segment.style.width = (amount / total * 100) + "%";
+          segment.style.backgroundColor = part[2];
+          $("bar").appendChild(segment);
+        });
+
+        var list = $("list");
+        list.replaceChildren();
+        parts.forEach(function (part) {
+          var row = document.createElement("div");
+          var term = document.createElement("dt");
+          var dot = document.createElement("span");
+          var description = document.createTextNode(part[0]);
+          var value = document.createElement("dd");
+          row.className = "row";
+          dot.className = "dot";
+          dot.style.backgroundColor = part[2];
+          dot.setAttribute("aria-hidden", "true");
+          value.textContent = eur(part[1]);
+          term.appendChild(dot);
+          term.appendChild(description);
+          row.appendChild(term);
+          row.appendChild(value);
+          list.appendChild(row);
+        });
+      }
+
+      function mode(isNew) {
+        neuf = isNew;
+        $("b-neuf").setAttribute("aria-pressed", String(isNew));
+        $("b-ancien").setAttribute("aria-pressed", String(!isNew));
+        calc();
+      }
+
+      $("b-ancien").addEventListener("click", function () { mode(false); });
+      $("b-neuf").addEventListener("click", function () { mode(true); });
+      $("prix").addEventListener("input", function () {
+        var digits = this.value.replace(/\D/g, "");
+        this.value = digits ? Number(digits).toLocaleString("fr-FR") : "";
+        calc();
+      });
+      sel.addEventListener("change", calc);
+      calc();
+    })();
+  </script>
+</body>
+</html>
